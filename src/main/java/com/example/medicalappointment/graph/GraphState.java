@@ -11,11 +11,6 @@ import lombok.Builder;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * State passed between graph nodes (AppointmentStateAnnotation in the TS version).
- * Immutable: a node returns a modified copy (state.toBuilder()...build()) instead of a
- * "Partial<GraphState>". Fields a node does not set keep their value.
- */
 @Builder(toBuilder = true)
 public record GraphState(
         List<ChatMessage> messages,
@@ -31,7 +26,6 @@ public record GraphState(
         String error
 ) {
 
-    /** Text of the last message (TS: state.messages.at(-1).text), or null when there are no messages. */
     public String lastMessageText() {
         if (messages == null || messages.isEmpty()) {
             return null;
@@ -45,7 +39,6 @@ public record GraphState(
         };
     }
 
-    /** Copy of this state with the message appended (TS: messages: [...state.messages, new AIMessage(...)]). */
     public GraphState withMessage(ChatMessage message) {
         List<ChatMessage> updated = new ArrayList<>(messages != null ? messages : List.of());
         updated.add(message);

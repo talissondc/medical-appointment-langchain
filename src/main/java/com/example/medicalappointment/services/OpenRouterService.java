@@ -38,7 +38,6 @@ public class OpenRouterService {
 
             var response = chatModel.chat(request);
             String json = response.aiMessage().text();
-            // modelName() is the model OpenRouter actually used (it may be a fallback from the "models" list)
             log.debug("LLM reply for {} (model {}): {}", type.getSimpleName(), response.modelName(), json);
             return StructuredResult.ok(MAPPER.readValue(json, type));
         } catch (Exception e) {

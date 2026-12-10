@@ -12,17 +12,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * Equivalent of buildAppointmentGraph. Flow:
- *
- * <pre>
- * identifyIntent -> schedule -> message
- *                -> cancel   -> message
- *                -> message                (unknown intent or error)
- * </pre>
- *
- * Spring injects the nodes, so the TS factory (buildGraph) is not needed.
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -35,7 +24,6 @@ public class Graph {
     private final CancellerNode canceller;
     private final MessageGeneratorNode messageGenerator;
 
-    /** Runs the graph for a user question. The reply is the last message of the returned state. */
     public GraphState invoke(String question) {
         return invoke(GraphState.builder().messages(List.of(UserMessage.from(question))).build());
     }
